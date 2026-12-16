@@ -1,0 +1,11 @@
+{
+  "name": "academic-docx-kit",
+  "displayName": "Academic Thesis & DOCX Kit",
+  "version": "1.0.0",
+  "description": "Indonesian academic thesis/proposal drafting, readability & IEEE citation auditing, clean DOCX building from Markdown with campus templates, and live Mendeley Cite v3 injection.",
+  "suggestedPrompts": [
+    "Audit readability, urutan sitasi IEEE, dan rasio jurnal pada draft Proposal Markdown saya",
+    "Build file DOCX rapi dengan format STIKOM Bali dan injeksi sitasi Mendeley live dari draft Markdown",
+    "Baca komentar revisi dosen dari file DOCX tanpa merusak field Mendeley Cite"
+  ]
+}

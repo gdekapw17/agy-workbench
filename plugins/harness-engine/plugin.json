@@ -1,0 +1,12 @@
+{
+  "name": "harness-engine",
+  "displayName": "Custom Harness Engine",
+  "version": "1.3.0",
+  "description": "Multi-project harness controller: auto-detects .harness/STATUS.md, syncs persona framing via hooks, enforces PreToolUse guardrails, and drives Roadmap/TODO-first execution with automatic SSOT sync, Sliced Module Audit, and Guided HITL Testing.",
+  "suggestedPrompts": [
+    "Lanjutkan task atau tiket aktif sesuai status di .harness/STATUS.md",
+    "Susun roadmap TODO-first untuk modul baru ini lengkap dengan step, sub-step, dan target verifikasi",
+    "Jalankan tahap tambahan modul selesai: Sliced Module Audit dan/atau panduan Testing HITL step-by-step",
+    "Bootstrap harness cartridge (.harness/ dan .agents/) untuk project ini"
+  ]
+}

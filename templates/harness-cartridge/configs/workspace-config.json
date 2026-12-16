@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "workspace": {
+    "name": "{{PROJECT_NAME}} Agentic Development Cartridge",
+    "version": "1.0.0",
+    "topology": "{{TOPOLOGY}}",
+    "active_role": "DEV",
+    "primary_repo": {
+      "name": "{{PRIMARY_REPO}}",
+      "relative_path": ".",
+      "base_branch": "{{BASE_BRANCH}}"
+    },
+    "harness": {
+      "name": "{{PRIMARY_REPO}}-harness",
+      "relative_path": ".harness",
+      "ssot_entry": ".harness/AGENTS.md",
+      "status_file": ".harness/STATUS.md"
+    }
+  },
+  "terminal_execution": {
+    "default_target": "{{PRIMARY_REPO}}",
+    "windows_shell": "powershell",
+    "cwd": "."
+  },
+  "guardrails": {
+    "locked_harness_paths": [
+      ".harness/AGENTS.md",
+      ".harness/configs/**",
+      ".harness/skills/**",
+      ".harness/tools/**"
+    ],
+    "always_writable_paths": [
+      ".harness/STATUS.md",
+      ".harness/_archive/**"
+    ],
+    "blocked_git_patterns": [
+      "\\bgit(?:\\s+(?:-[Cc]\\s+(?:\"[^\"]+\"|'[^']+'|\\S+)|--(?:git-dir|work-tree)(?:=|\\s+)\\S+))*\\s+(?:commit|push|merge|rebase|cherry-pick)\\b",
+      "\\bgh\\s+pr\\s+(?:create|merge)\\b"
+    ],
+    "policies": {
+      "reviewer": {
+        "mode": "allowlist",
+        "writable_paths": [".harness/reports/**", ".harness/evidence/**"],
+        "block_browser": true
+      },
+      "REVIEWER": {
+        "mode": "allowlist",
+        "writable_paths": [".harness/reports/**", ".harness/evidence/**"],
+        "block_browser": true
+      },
+      "DEV:reviewer": {
+        "mode": "allowlist",
+        "writable_paths": [".harness/reports/**", ".harness/evidence/**"],
+        "block_browser": true
+      },
+      "architect": {
+        "mode": "allowlist",
+        "writable_paths": [
+          ".harness/tickets/**",
+          ".harness/docs/**",
+          ".harness/reports/**",
+          ".harness/evidence/**",
+          ".harness/PROJECT_CONTEXT.md"
+        ],
+        "block_browser": true
+      },
+      "DEV:architect": {
+        "mode": "allowlist",
+        "writable_paths": [
+          ".harness/tickets/**",
+          ".harness/docs/**",
+          ".harness/reports/**",
+          ".harness/evidence/**",
+          ".harness/PROJECT_CONTEXT.md"
+        ],
+        "block_browser": true
+      },
+      "DEV:coder": {
+        "mode": "denylist",
+        "read_only_paths": [],
+        "block_browser": true
+      },
+      "DEV:verifier": {
+        "mode": "allowlist",
+        "writable_paths": [
+          "tests/**",
+          ".harness/reports/**",
+          ".harness/evidence/**",
+          ".harness/tickets/**"
+        ],
+        "block_browser": true
+      },
+      "DEV": {
+        "mode": "denylist",
+        "read_only_paths": [],
+        "block_browser": true
+      },
+      "QA:architect": {
+        "mode": "allowlist",
+        "writable_paths": [".harness/reports/**", ".harness/evidence/**", ".harness/tickets/**"]
+      },
+      "QA:coder:1": {
+        "mode": "allowlist",
+        "writable_paths": [".harness/reports/**", ".harness/evidence/**", ".harness/tickets/**"]
+      },
+      "QA:verifier:1": {
+        "mode": "allowlist",
+        "writable_paths": [".harness/reports/**", ".harness/evidence/**", ".harness/tickets/**"]
+      },
+      "QA:coder:2": {
+        "mode": "allowlist",
+        "writable_paths": ["tests/**", ".harness/reports/**", ".harness/evidence/**", ".harness/tickets/**"]
+      },
+      "QA:verifier:2": {
+        "mode": "allowlist",
+        "writable_paths": ["tests/**", ".harness/reports/**", ".harness/evidence/**", ".harness/tickets/**"]
+      },
+      "QA": {
+        "mode": "allowlist",
+        "writable_paths": [".harness/reports/**", ".harness/evidence/**", ".harness/tickets/**"]
+      }
+    }
+  },
+  "roles": {
+    "DEV": {
+      "name": "Software Engineer",
+      "personas": ["architect", "coder", "verifier", "reviewer"],
+      "target_writable_paths": ["src/**", "apps/**", "packages/**", "tests/**", ".agents/**"],
+      "harness_writable_paths": [
+        ".harness/tickets/**",
+        ".harness/docs/**",
+        ".harness/reports/**",
+        ".harness/evidence/**",
+        ".harness/PROJECT_CONTEXT.md",
+        ".harness/_archive/**",
+        ".harness/STATUS.md"
+      ],
+      "harness_locked_paths": [
+        ".harness/AGENTS.md",
+        ".harness/configs/**",
+        ".harness/skills/**",
+        ".harness/tools/**"
+      ],
+      "verification_runners": {
+        "default": "{{VERIFY_CMD}}"
+      }
+    }
+  }
+}

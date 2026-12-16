@@ -1,0 +1,11 @@
+{
+  "name": "dev-engineering-kit",
+  "displayName": "Dev Engineering Kit",
+  "version": "1.1.0",
+  "description": "Universal software engineering standards: Ponytail v5 senior-dev minimalism, strict anti-AI-slop code commenting, beginner-friendly clear explanations, priority-ordered code review, and clean Conventional Commits git handoffs.",
+  "suggestedPrompts": [
+    "Review diff terakhir dengan urutan Correct -> Safe -> Holds under load -> Tested -> Fast -> Lean",
+    "Rancang implementasi paling ringkas dan aman untuk fitur baru tanpa boilerplate spekulatif",
+    "Siapkan Git Handoff Block Conventional Commits yang bersih untuk perubahan saat ini"
+  ]
+}

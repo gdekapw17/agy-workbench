@@ -1,0 +1,34 @@
+# Secrets & local machine configs (NEVER commit real credentials or user state)
+.env
+.env.*
+!.env.example
+config.json
+mcp_config.json
+*.pem
+*.key
+*.keystore
+*.jks
+*token*
+*secret*
+
+# Python & Node build/cache artifacts
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+node_modules/
+dist/
+build/
+coverage/
+
+# Temporary test outputs & personal thesis drafts
+*.tmp
+*.log
+tmp/
+.tmp/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
