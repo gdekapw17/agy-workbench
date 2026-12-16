@@ -33,6 +33,13 @@
       ".harness/STATUS.md",
       ".harness/_archive/**"
     ],
+    "file_budgets": {
+      ".harness/STATUS.md": {
+        "max_bytes": 14336,
+        "max_lines": 110,
+        "hint": "Archive completed rows to .harness/_archive/CHECKPOINTS_ARCHIVE.md to keep Rolling Window K=3."
+      }
+    },
     "blocked_git_patterns": [
       "\\bgit(?:\\s+(?:-[Cc]\\s+(?:\"[^\"]+\"|'[^']+'|\\S+)|--(?:git-dir|work-tree)(?:=|\\s+)\\S+))*\\s+(?:commit|push|merge|rebase|cherry-pick)\\b",
       "\\bgh\\s+pr\\s+(?:create|merge)\\b"
@@ -84,6 +91,8 @@
         "mode": "allowlist",
         "writable_paths": [
           "tests/**",
+          "test/**",
+          "spec/**",
           ".harness/reports/**",
           ".harness/evidence/**",
           ".harness/tickets/**"
@@ -109,11 +118,11 @@
       },
       "QA:coder:2": {
         "mode": "allowlist",
-        "writable_paths": ["tests/**", ".harness/reports/**", ".harness/evidence/**", ".harness/tickets/**"]
+        "writable_paths": ["tests/**", "test/**", "spec/**", ".harness/reports/**", ".harness/evidence/**", ".harness/tickets/**"]
       },
       "QA:verifier:2": {
         "mode": "allowlist",
-        "writable_paths": ["tests/**", ".harness/reports/**", ".harness/evidence/**", ".harness/tickets/**"]
+        "writable_paths": ["tests/**", "test/**", "spec/**", ".harness/reports/**", ".harness/evidence/**", ".harness/tickets/**"]
       },
       "QA": {
         "mode": "allowlist",
@@ -125,7 +134,23 @@
     "DEV": {
       "name": "Software Engineer",
       "personas": ["architect", "coder", "verifier", "reviewer"],
-      "target_writable_paths": ["src/**", "apps/**", "packages/**", "tests/**", ".agents/**"],
+      "target_writable_paths": [
+        "src/**",
+        "app/**",
+        "apps/**",
+        "packages/**",
+        "routes/**",
+        "resources/**",
+        "database/**",
+        "config/**",
+        "cmd/**",
+        "internal/**",
+        "lib/**",
+        "tests/**",
+        "test/**",
+        "spec/**",
+        ".agents/**"
+      ],
       "harness_writable_paths": [
         ".harness/tickets/**",
         ".harness/docs/**",

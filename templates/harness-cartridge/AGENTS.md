@@ -8,8 +8,8 @@
 
 | Resource / Path | `architect` | `coder` (`DEV`) | `verifier` (`DEV`) | `reviewer` | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `src/**`, `apps/**`, `packages/**`, `.agents/**` | RO | RW | RO | RO | Application source & workspace skills |
-| `tests/**` | RO | RW | RW | RO | Automated unit & integration tests |
+| `src/**`, `app/**`, `apps/**`, `packages/**`, `routes/**`, `resources/**`, `database/**`, `lib/**`, `.agents/**` | RO | RW | RO | RO | Application source & workspace skills |
+| `tests/**`, `test/**`, `spec/**` | RO | RW | RW | RO | Automated unit & integration tests |
 | `.harness/tickets/**`, `.harness/docs/**`, `.harness/PROJECT_CONTEXT.md` | RW | RO | RW (`tickets/**`) | RO | Tickets, ADRs, roadmaps & architecture |
 | `.harness/reports/**`, `.harness/evidence/**`, `.harness/STATUS.md`, `.harness/_archive/**` | RW | RW | RW | RW | Reports, evidence, checkpoints |
 | `.harness/AGENTS.md`, `.harness/configs/**`, `.harness/skills/**`, `.harness/tools/**` | Locked | Locked | Locked | Locked | Requires explicit approval + `harness_unlocked: true` + `(coder)`, then immediate re-lock |
@@ -42,7 +42,7 @@
 3. **Browser Policy:** Controlled by `block_browser` in [`.harness/configs/workspace-config.json`](configs/workspace-config.json) (default `true` for fast headless CLI verification; set `false` when interactive browser QA is needed).
 4. **Token & Tool Hygiene:**
    - Read `STATUS.md` lines `1–35` at session start.
-   - Search (`git grep -n` / `Select-String`) before narrow `read_file` slices; full reads only for files `<200` lines; batch parallel reads/edits.
+   - Search (`git grep -n`, or `rg -n` / `Select-String` in non-Git workspaces) before narrow `read_file` slices; full reads only for files `<200` lines; batch parallel reads/edits.
    - Keep `STATUS.md` within Rolling Window K=3 (`<= 110` lines, `<= 14 KB`); archive older rows to `_archive/CHECKPOINTS_ARCHIVE.md`.
 
 ---

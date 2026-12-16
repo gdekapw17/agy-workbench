@@ -104,7 +104,7 @@ function buildPersonaProfile(workspaceRoot, state, prevState) {
         : ['.harness/AGENTS.md', '.harness/skills/dev/dev-workflow.md'];
     return {
       mindset:
-        'Divergent, defensive, Plan-First / Risk-First. Map blast radius (git grep, routes, DB schema) and clarify ambiguities before proposing solutions.',
+        'Divergent, defensive, Plan-First / Risk-First. Map blast radius (git grep / Select-String / rg, routes, DB schema) and clarify ambiguities before proposing solutions.',
       gate:
         'Zero Code Before Plan & Auto-Refine Gate — present Execution Blueprint / Risk Matrix + Window Sizing (1 Window vs. Multi-Window phase split) and wait for explicit user approval (ok/lanjut); when split, emit a copy-ready Handoff Prompt at each phase end.',
       skills: existingPaths(workspaceRoot, skillCandidates),

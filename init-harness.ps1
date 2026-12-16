@@ -26,7 +26,7 @@ param(
 
     [string]$BaseBranch = 'main',
 
-    [string]$VerifyCmd = 'npm test',
+    [string]$VerifyCmd = '',
 
     [string]$HarnessDir,
 
@@ -67,6 +67,53 @@ function ConvertTo-ProjectSlug {
         return 'APP'
     }
     return $slug
+}
+
+function Get-DetectedStack {
+    param([Parameter(Mandatory = $true)][string]$RepoRoot)
+
+    $hasArtisan = Test-Path -LiteralPath (Join-Path $RepoRoot 'artisan') -PathType Leaf
+    $hasComposer = Test-Path -LiteralPath (Join-Path $RepoRoot 'composer.json') -PathType Leaf
+    if ($hasArtisan -and $hasComposer) {
+        return @{ Name = 'Laravel'; VerifyCmd = 'php artisan test' }
+    }
+    if ($hasComposer) {
+        return @{ Name = 'PHP'; VerifyCmd = 'vendor\bin\phpunit' }
+    }
+    if ((Test-Path -LiteralPath (Join-Path $RepoRoot 'pyproject.toml') -PathType Leaf) -or
+        (Test-Path -LiteralPath (Join-Path $RepoRoot 'pytest.ini') -PathType Leaf) -or
+        (Test-Path -LiteralPath (Join-Path $RepoRoot 'requirements.txt') -PathType Leaf)) {
+        return @{ Name = 'Python'; VerifyCmd = 'pytest' }
+    }
+    if (Test-Path -LiteralPath (Join-Path $RepoRoot 'go.mod') -PathType Leaf) {
+        return @{ Name = 'Go'; VerifyCmd = 'go test ./...' }
+    }
+    if (Test-Path -LiteralPath (Join-Path $RepoRoot 'pubspec.yaml') -PathType Leaf) {
+        return @{ Name = 'Flutter/Dart'; VerifyCmd = 'flutter test' }
+    }
+    if (Test-Path -LiteralPath (Join-Path $RepoRoot 'pnpm-lock.yaml') -PathType Leaf) {
+        return @{ Name = 'Node (pnpm)'; VerifyCmd = 'pnpm test' }
+    }
+    if (Test-Path -LiteralPath (Join-Path $RepoRoot 'package.json') -PathType Leaf) {
+        return @{ Name = 'Node (npm)'; VerifyCmd = 'npm test' }
+    }
+    return @{ Name = 'Generic'; VerifyCmd = 'npm test' }
+}
+
+function Test-GitTracksPath {
+    param(
+        [Parameter(Mandatory = $true)][string]$RepoRoot,
+        [Parameter(Mandatory = $true)][string]$RelativePath
+    )
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+        return $false
+    }
+    try {
+        $tracked = & git -C $RepoRoot ls-files -- $RelativePath 2>$null
+        return ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace(($tracked -join '')))
+    } catch {
+        return $false
+    }
 }
 
 function Test-ValidJson {
@@ -207,6 +254,15 @@ if ([string]::IsNullOrWhiteSpace($ProjectName)) {
 $topology = if ($InRepo) { 'in-repo' } else { 'junction-isolated' }
 $projectSlug = ConvertTo-ProjectSlug -Name $ProjectName
 $todayDate = (Get-Date).ToString('yyyy-MM-dd')
+$isGitRepo = Test-Path -LiteralPath (Join-Path $resolvedRepo '.git')
+$detectedStack = Get-DetectedStack -RepoRoot $resolvedRepo
+
+if ([string]::IsNullOrWhiteSpace($VerifyCmd)) {
+    $VerifyCmd = $detectedStack.VerifyCmd
+}
+if (-not $isGitRepo -and -not $PSBoundParameters.ContainsKey('BaseBranch')) {
+    $BaseBranch = 'local (non-Git)'
+}
 
 $plainTokens = @{
     '{{PROJECT_NAME}}' = $ProjectName
@@ -268,8 +324,16 @@ if (-not $InRepo) {
 Copy-TemplateTree -SourceDir $agentsTemplate -DestinationDir $repoAgentsPath -PlainTokens $plainTokens -JsonTokens $jsonTokens -AllowExisting:(-not $Force)
 
 $gitIgnoreUpdated = $false
+$agentsTrackedByGit = $false
 if (-not $InRepo) {
-    $gitIgnoreUpdated = Update-GitIgnoreEntries -RepoRoot $resolvedRepo -Entries @('.harness/', '.agents/')
+    $hasExistingGitIgnore = Test-Path -LiteralPath (Join-Path $resolvedRepo '.gitignore') -PathType Leaf
+    if ($isGitRepo) {
+        $agentsTrackedByGit = Test-GitTracksPath -RepoRoot $resolvedRepo -RelativePath '.agents'
+    }
+    if ($isGitRepo -or $hasExistingGitIgnore) {
+        $entriesToIgnore = if ($agentsTrackedByGit) { @('.harness/') } else { @('.harness/', '.agents/') }
+        $gitIgnoreUpdated = Update-GitIgnoreEntries -RepoRoot $resolvedRepo -Entries $entriesToIgnore
+    }
 }
 
 # Self-validate generated JSON and STATUS.md budget.
@@ -290,7 +354,9 @@ if ($repoCreated) {
     Write-Host "Target repository   : $resolvedRepo"
 }
 Write-Host "Project / Slug      : $ProjectName ($projectSlug)"
+Write-Host "Detected Stack      : $($detectedStack.Name)"
 Write-Host "Primary Repo / Base : $PrimaryRepo ($BaseBranch)"
+Write-Host "Git Repository      : $isGitRepo"
 Write-Host "Verify Command      : $VerifyCmd"
 Write-Host "Topology            : $topology"
 if ($InRepo) {
@@ -299,6 +365,9 @@ if ($InRepo) {
     Write-Host "Cartridge Location  : $physicalHarnessDir"
     Write-Host "Repository Junction : $repoHarnessPath -> $physicalHarnessDir"
     Write-Host ".gitignore Updated  : $gitIgnoreUpdated"
+    if ($agentsTrackedByGit) {
+        Write-Host ".agents/ Preserved  : Tracked by Git; only .harness/ was added to .gitignore" -ForegroundColor Yellow
+    }
 }
 Write-Host "Workspace Agents    : $repoAgentsPath"
 Write-Host "Self-Check          : workspace-config.json valid JSON | STATUS.md $statusLines lines, $($statusInfo.Length) bytes"

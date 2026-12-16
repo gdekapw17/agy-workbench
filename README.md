@@ -78,8 +78,8 @@ Use `init-harness.ps1` to scaffold `templates/harness-cartridge/` and `templates
 | `-TargetRepo` | *(required)* | Path to the target application repository (created if it does not exist). |
 | `-ProjectName` | Target folder name | Human-readable project name (`{{PROJECT_NAME}}`) and derived ticket prefix (`{{PROJECT_SLUG}}`). |
 | `-PrimaryRepo` | Target folder name | Repository identifier (`{{PRIMARY_REPO}}`) and sibling harness prefix (`<PrimaryRepo>-harness`). |
-| `-BaseBranch` | `main` | Default Git base branch (`{{BASE_BRANCH}}`). |
-| `-VerifyCmd` | `npm test` | Headless verification command (`{{VERIFY_CMD}}`). |
+| `-BaseBranch` | `main` *(or `local (non-Git)`)* | Default Git base branch (`{{BASE_BRANCH}}`); auto-switches to `local (non-Git)` when no `.git` folder exists. |
+| `-VerifyCmd` | Auto-detected per stack | Headless verification command (`{{VERIFY_CMD}}`); auto-detects Laravel (`php artisan test`), PHP, Python (`pytest`), Go, Flutter, pnpm, or npm when omitted. |
 | `-HarnessDir` | `..\<PrimaryRepo>-harness` | Custom physical path for the cartridge in Junction-Isolated mode. |
 | `-InRepo` | `false` | Store `.harness/` inside the repository and leave `.gitignore` untouched. |
 | `-Force` | `false` | Replace an existing `.harness/` or sibling harness folder and overwrite existing `.agents/` template files. |
