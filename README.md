@@ -25,7 +25,7 @@ agy-workbench/
 | Plugin | Version | Provides |
 | :--- | :--- | :--- |
 | **`harness-engine`** | `1.3.0` | Auto-activates when `.harness/STATUS.md` exists. Injects persona framing (`SessionStart`/`PreInvocation` via `persona-sync.mjs`), enforces path/role/git/budget guardrails (`PreToolUse` via `guard.mjs`), and ships `harness-bootstrap`, `harness-session`, `harness-roadmap` (Roadmap/TODO-first, SSOT auto-sync, Sliced Module Audit & Guided HITL Testing), `harness-pr-audit`, and `harness-module-audit` skills. |
-| **`dev-engineering-kit`** | `1.1.0` | Universal coding standards (`senior-dev-minimalism` Ponytail v5 decision ladder, trust-boundary safety, strict anti-AI-slop comments, 6-step code review order), beginner-friendly & technically clear explanation rules, and clean public-facing Conventional Commits (`atomic-commit` + global rule). |
+| **`dev-engineering-kit`** | `1.2.0` | Universal coding & UI standards (`senior-dev-minimalism` Ponytail v5 decision ladder, trust-boundary safety, strict anti-AI-slop comments, 6-step code review order; `ui-craft-apple` Apple Fluid Interface Design + Anti-AI-Slop UI craft), beginner-friendly & technically clear explanation rules, and clean public-facing Conventional Commits (`atomic-commit` + global rule). |
 | **`academic-docx-kit`** | `1.0.0` | Indonesian thesis/proposal Markdown-to-DOCX workflow (`ta-docx-proposal`): STIKOM Bali campus template, readability & IEEE citation audit (`audit_proposal.py`), clean OOXML + live Mendeley Cite v3 injection (`build_docx.py`), and read-only advisor comment reader (`read_docx.py`). |
 
 ## Quick Start (Windows PowerShell)

@@ -81,7 +81,7 @@ Newly added local plugin directories start **disabled** in Antigravity and may r
 2. Open **Customizations → Plugins** (or run `/plugin` in chat).
 3. Enable all three plugins:
    - **`harness-engine`** (*Custom Harness Engine*) — activates automatically in workspaces with `.harness/STATUS.md` and provides Roadmap/TODO-first execution, SSOT auto-sync, Sliced Module Audit, and Guided HITL Testing (`harness-roadmap`).
-   - **`dev-engineering-kit`** (*Dev Engineering Kit*) — universal senior-dev minimalism, beginner-friendly clear explanations, & clean Conventional Commits rules.
+   - **`dev-engineering-kit`** (*Dev Engineering Kit*) — universal senior-dev minimalism, Apple Fluid Interface & Anti-AI-Slop UI craft (`ui-craft-apple`), beginner-friendly clear explanations, & clean Conventional Commits rules.
    - **`academic-docx-kit`** (*Academic Thesis & DOCX Kit*) — enable when working on thesis/proposal DOCX files (leave disabled when not needed to keep skill lists lean).
 4. **Do not hand-edit `%USERPROFILE%\.gemini\config\config.json`**; always toggle plugin state through Antigravity's UI.
 

@@ -1,11 +1,12 @@
 {
   "name": "dev-engineering-kit",
   "displayName": "Dev Engineering Kit",
-  "version": "1.1.0",
-  "description": "Universal software engineering standards: Ponytail v5 senior-dev minimalism, strict anti-AI-slop code commenting, beginner-friendly clear explanations, priority-ordered code review, and clean Conventional Commits git handoffs.",
+  "version": "1.2.0",
+  "description": "Universal software engineering & UI craft standards: Ponytail v5 senior-dev minimalism, Apple Fluid Interface & Anti-AI-Slop UI craft, strict anti-AI-slop code commenting, beginner-friendly clear explanations, priority-ordered code review, and clean Conventional Commits git handoffs.",
   "suggestedPrompts": [
     "Review diff terakhir dengan urutan Correct -> Safe -> Holds under load -> Tested -> Fast -> Lean",
     "Rancang implementasi paling ringkas dan aman untuk fitur baru tanpa boilerplate spekulatif",
+    "Rancang atau audit tampilan UI ini dengan prinsip Apple Fluid Interface dan Anti-AI-Slop UI",
     "Siapkan Git Handoff Block Conventional Commits yang bersih untuk perubahan saat ini"
   ]
 }

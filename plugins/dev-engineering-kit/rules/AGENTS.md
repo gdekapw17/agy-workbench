@@ -3,6 +3,7 @@
 ## 1. Auto-Activate Engineering & Roadmap Skills
 
 - Whenever designing, planning, implementing, refactoring, debugging, or reviewing application code, schema, API, worker, UI, or tests, read and apply the `senior-dev-minimalism` skill first (layered with any workspace-specific guardrail skill under `.agents/skills/`).
+- Whenever designing, prototyping, implementing, or reviewing any user interface (web or mobile), also read and apply the `ui-craft-apple` skill (Apple Fluid Interface Design + Anti-AI-Slop UI standards, layered with any project-specific design system).
 - For large multi-step initiatives (full backend/mobile modules, proposals/theses, or cross-module tracks), apply the `harness-roadmap` skill when available: plan a living `TODO-<TRACK>.md` first, sync progress automatically, emit a copy-ready Handoff Prompt at each session end, and offer **Sliced Module Audit** and/or **Guided HITL Testing** once all steps finish.
 
 ---
